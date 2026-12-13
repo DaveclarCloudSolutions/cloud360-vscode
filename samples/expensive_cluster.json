@@ -1,0 +1,1 @@
+{"auto_suspend":3600,"autotermination_minutes":0,"cluster_name":"always-on","node_type_id":"Standard_D32s_v3","num_workers":20,"warehouse_size":"X-LARGE"}

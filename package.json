@@ -1,0 +1,231 @@
+{
+  "activationEvents": [
+    "onView:cloud360Chat",
+    "onView:cloud360Findings",
+    "onLanguage:sql",
+    "onLanguage:json",
+    "workspaceContains:**/*.{py,ipynb,tf,yaml,yml,jinja,ddl}"
+  ],
+  "categories": [
+    "Data Science",
+    "Linters",
+    "Visualization",
+    "Machine Learning"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "category": "Cloud360",
+        "command": "cloud360.openChat",
+        "title": "Chat With Your Data \u2014 Build a Report / Dashboard"
+      },
+      {
+        "category": "Cloud360",
+        "command": "cloud360.askAboutFile",
+        "title": "Build a Report / Dashboard From This File"
+      },
+      {
+        "category": "Cloud360",
+        "command": "cloud360.pickDataFile",
+        "title": "Choose a Data File"
+      },
+      {
+        "category": "Cloud360",
+        "command": "cloud360.connectAccount",
+        "title": "Connect Cloud360 Account / Start Free 30-Day Pilot"
+      },
+      {
+        "category": "Cloud360",
+        "command": "cloud360.setToken",
+        "title": "Set Personal Access Token"
+      },
+      {
+        "category": "Cloud360",
+        "command": "cloud360.clearToken",
+        "title": "Clear Personal Access Token"
+      },
+      {
+        "category": "Cloud360",
+        "command": "cloud360.openTokenSettings",
+        "title": "Create Token \u2014 Open Cloud360 Settings"
+      },
+      {
+        "category": "Cloud360",
+        "command": "cloud360.checkConnection",
+        "title": "Check Cloud360 Connection"
+      },
+      {
+        "category": "Cloud360",
+        "command": "cloud360.openPilot",
+        "title": "Start Free 30-Day Pilot \u2014 No Card"
+      },
+      {
+        "category": "Cloud360",
+        "command": "cloud360.openWebsite",
+        "title": "Open Cloud360Global \u2014 Upload / Connect Data and Chat"
+      },
+      {
+        "category": "Cloud360 Bonus",
+        "command": "cloud360.scanFile",
+        "title": "Cost Checker: Scan Current File"
+      },
+      {
+        "category": "Cloud360 Bonus",
+        "command": "cloud360.scanWorkspace",
+        "title": "Cost Checker: Scan Workspace"
+      },
+      {
+        "category": "Cloud360 Bonus",
+        "command": "cloud360.clearFindings",
+        "title": "Cost Checker: Clear Findings"
+      },
+      {
+        "category": "Cloud360 Bonus",
+        "command": "cloud360.openReview",
+        "title": "Free Cloud360 Cost Review"
+      }
+    ],
+    "configuration": {
+      "properties": {
+        "cloud360.maxFiles": {
+          "default": 500,
+          "description": "Maximum number of files a bonus cost-checker workspace scan will read.",
+          "maximum": 5000,
+          "minimum": 1,
+          "type": "number"
+        },
+        "cloud360.scanOnSave": {
+          "default": true,
+          "description": "Run the bonus cost checker on SQL/dbt, Python, notebook, Terraform, YAML and JSON files when they are saved. The scan is fully offline.",
+          "type": "boolean"
+        }
+      },
+      "title": "Cloud360: Chat With Your Data"
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "cloud360.askAboutFile",
+          "group": "cloud360",
+          "when": "resourceExtname =~ /\\.(csv|tsv|json|txt|xlsx|xls|parquet|ndjson|jsonl)$/i"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "cloud360.scanFile",
+          "group": "navigation",
+          "when": "resourceExtname =~ /\\.(sql|jinja|ddl|py|ipynb|tf|yaml|yml|json)$/i"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "cloud360.askAboutFile",
+          "group": "cloud360",
+          "when": "resourceExtname =~ /\\.(csv|tsv|json|txt|xlsx|xls|parquet|ndjson|jsonl)$/i"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "cloud360.scanWorkspace",
+          "group": "navigation",
+          "when": "view == cloud360Findings"
+        },
+        {
+          "command": "cloud360.clearFindings",
+          "group": "navigation",
+          "when": "view == cloud360Findings"
+        }
+      ]
+    },
+    "views": {
+      "cloud360": [
+        {
+          "id": "cloud360Chat",
+          "name": "Chat With Your Data",
+          "type": "webview"
+        },
+        {
+          "id": "cloud360Findings",
+          "name": "Bonus: Cost Findings"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "icon": "images/icon.svg",
+          "id": "cloud360",
+          "title": "Cloud360"
+        }
+      ]
+    }
+  },
+  "description": "Scan SQL/dbt, PySpark, Airflow and Terraform for expensive patterns offline \u2014 no account, checker code never leaves your machine. Optionally upload a file you approve and tell Cloud360 AI what report or dashboard to build.",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  },
+  "displayName": "Cloud360 AI Dashboard & SQL Cost Checker \u2014 Snowflake, dbt, Databricks, CSV",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "galleryBanner": {
+    "color": "#0B1F3A",
+    "theme": "dark"
+  },
+  "homepage": "https://www.cloud360global.com",
+  "icon": "images/icon.png",
+  "keywords": [
+    "snowflake",
+    "dbt",
+    "sql",
+    "cost",
+    "finops",
+    "dashboard",
+    "ai",
+    "csv",
+    "data",
+    "databricks",
+    "pyspark",
+    "airflow",
+    "terraform",
+    "bigquery",
+    "redshift",
+    "analytics",
+    "report",
+    "chat with data",
+    "text to sql",
+    "warehouse",
+    "credits",
+    "expensive queries",
+    "linter",
+    "data engineering",
+    "etl",
+    "pipeline",
+    "azure",
+    "aws",
+    "json",
+    "notebook"
+  ],
+  "license": "MIT",
+  "main": "./out/extension.js",
+  "name": "cloud360-chat-with-your-data",
+  "publisher": "daveclar",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "package": "vsce package",
+    "test": "npm run compile && node --test test/rules.test.js test/data.test.js test/cost.test.js test/manifest.test.js test/api.test.js",
+    "vscode:prepublish": "npm run compile",
+    "watch": "tsc -watch -p ./"
+  },
+  "version": "0.5.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DaveclarCloudSolutions/cloud360-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DaveclarCloudSolutions/cloud360-vscode/issues"
+  }
+}

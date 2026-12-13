@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: fact_events
+    config:
+      materialized: table
+      full_refresh: true
